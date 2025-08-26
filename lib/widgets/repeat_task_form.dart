@@ -27,13 +27,16 @@ class _RepeatTaskFormState extends State<RepeatTaskForm>
     super.initState();
 
     _tabController = TabController(length: 4, vsync: this);
-    repeatTaskController.createYearMap();
 
-    // repeatTaskController.noOfWeeksController.value.text = "1";
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      repeatTaskController.createYearMap();
 
-    repeatTaskController.repeatTaskDateEditingController.value.text = "";
+      // repeatTaskController.noOfWeeksController.value.text = "1";
 
-    repeatTaskController.remainderTimeController.text = "";
+      repeatTaskController.repeatTaskDateEditingController.value.text = "";
+
+      repeatTaskController.remainderTimeController.text = "";
+    });
   }
 
   RepeatTaskController repeatTaskController = Get.put(RepeatTaskController());
@@ -49,9 +52,9 @@ class _RepeatTaskFormState extends State<RepeatTaskForm>
 
     if (picked != null) {
       print(" DATE ${picked.toLocal().toString()}");
-      return "${picked.day}-${picked.month}-${picked.year}";
+      return "${picked.year}-${picked.month}-${picked.day}";
     } else {
-      return "00-00-0000";
+      return "0000-00-00";
     }
   }
 
@@ -432,10 +435,10 @@ class _RepeatTaskFormState extends State<RepeatTaskForm>
         actions: [
           GestureDetector(
             onTap: () {
-              if (_formKey.currentState!.validate()) {
-                repeatTaskController.dataSetForRepeatTask.value = true;
-                Get.back();
-              }
+              // if (_formKey.currentState!.validate()) {
+              repeatTaskController.dataSetForRepeatTask.value = true;
+              Get.back();
+              //}
             },
             child: Container(
               // width: 150.64,
@@ -589,7 +592,9 @@ class _RepeatTaskFormState extends State<RepeatTaskForm>
                                           FontSizes.textFormFieldFontSize),
                                   validator: (value) {
                                     DateTime selected = DateTime.parse(
-                                        controller.repeatTaskStopDate
+                                        controller
+                                            .repeatTaskDateEditingController
+                                            .value
                                             .toString());
                                     DateTime dueDate = DateTime.parse(
                                         createTaskController.dueDate.value

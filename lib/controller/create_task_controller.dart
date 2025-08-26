@@ -86,6 +86,66 @@ class CreateTaskController extends GetxController {
 
   RepeatTaskController repeatTaskController = Get.put(RepeatTaskController());
 
+  clearForm() {
+    employeesToAssign.value.clear();
+
+    // // createTaskController
+    // //     .setAssignedTo("Choose employee");
+    // assignedTo.value =
+    //     employeesToAssign.isNotEmpty
+    //         ? employeesToAssign[0]
+    //         : "Choose employee";
+
+    // print(
+    //     "eassignedTo.value ${assignedTo.value}");
+
+    descriptionController.clear();
+
+    taskNameController.clear();
+
+    startDateEditingController.clear();
+
+    dueDateEditingController.clear();
+
+    remainderTimeController.clear();
+
+    setRemainderOptionController.clear();
+
+    selectedStatus.value = "Assigned";
+
+    selectedPriority.value = "High";
+    selectedTag.value = "No tags added";
+
+    remarkController.clear();
+
+    repeatTaskController.dataSetForRepeatTask.value = false;
+    // repeatTaskController.selectedDays.clear();
+    // repeatTaskController.selectedMonths.clear();
+    // repeatTaskController.selectedWeekDays.clear();
+    // repeatTaskController.selectedYears.clear();
+
+    repeatTaskController.daysMap.forEach((key, value) {
+      repeatTaskController.daysMap[key] = false;
+    });
+
+    repeatTaskController.monthsMap.forEach((key, value) {
+      repeatTaskController.monthsMap[key] = false;
+    });
+
+    repeatTaskController.daysOfWeekMap.forEach((key, value) {
+      repeatTaskController.daysOfWeekMap[key] = false;
+    });
+
+    repeatTaskController.yearsMap.forEach((key, value) {
+      repeatTaskController.yearsMap[key] = false;
+    });
+
+    repeatTaskController.updateSelectedOption(CommonStrings.selectedOption);
+
+    repeatTaskController.remainderTimeController.clear();
+    repeatTaskController.selectNoOfWeek.value = "1";
+  }
+
   List<String> getSelectedOptionsList() {
     if (repeatTaskController.selectedDays.isNotEmpty) {
       return repeatTaskController.selectedDays;
@@ -252,6 +312,20 @@ class CreateTaskController extends GetxController {
 
   // CreateTaskController createTaskController = Get.put(CreateTaskController());
 
+  RxString bucketId = "".obs;
+
+  // Future<void> createBucket() async {
+  //   bucketId.value = await supabase.storage
+  //       .createBucket(DatabaseReferences.bucketId)
+  //       .then((value) {
+  //     print("bucketId $value");
+  //     return value;
+  //   }).onError((error, stackTrace) {
+  //     print("Error: $error");
+  //     return "";
+  //   });
+  // }
+
   Future<void> uploadDocument() async {
     try {
       // final String bucketId =
@@ -274,18 +348,8 @@ class CreateTaskController extends GetxController {
         print("File path: ${_file.path}");
         //String fullPath =
 
-        final String bucketId = await supabase.storage
-            .createBucket(DatabaseReferences.bucketId)
-            .then((value) {
-          print("bucketId $value");
-          return value;
-        }).onError((error, stackTrace) {
-          print("Error: $error");
-          return "";
-        });
-
         await supabase.storage
-            .from(DatabaseReferences.bucketId)
+            .from(bucketId.value)
             .upload(
                 "${_userActivitiesController.companyName.value}/${assignedTo.value}/documents/${_platformFile.name}",
                 _file,
@@ -442,33 +506,22 @@ class CreateTaskController extends GetxController {
               await createTaskOnAdminSide(adminTaskReference, forUsersProfile);
 
               creatingTask.value = false;
-              Get.back();
-
-//               Get.snackbar(
-//   'Title',
-//   'Message',
-//   duration: Duration(seconds: 3),
-//   onDismissed: (_) {
-//     Future.delayed(Duration(milliseconds: 500), () {
-//       Get.back();
-//     });
-//   },
-// );
-
-              // Get.snackbar("Task stored successfully in user's database", "",
-              //     colorText: Colors.white,
-              //     backgroundColor: Get.theme.primaryColor,
-              //     duration: Duration(seconds: 4),
-              //     borderRadius: 20.0,
-              //     //                   : (_) {
-              //     //                     //try on all
-              //     //   Future.delayed(Duration(milliseconds: 500), () {
-              //     //     Get.back();
-              //     //   });
-              //     // },
-              //     snackPosition: SnackPosition.TOP);
+              clearForm();
 
               Get.back();
+
+              Get.snackbar("Task stored successfully in user's database", "",
+                  colorText: Colors.white,
+                  backgroundColor: Get.theme.primaryColor,
+                  duration: Duration(seconds: 4),
+                  borderRadius: 20.0,
+                  //                   : (_) {
+                  //                     //try on all
+                  //   Future.delayed(Duration(milliseconds: 500), () {
+                  //     Get.back();
+                  //   });
+                  // },
+                  snackPosition: SnackPosition.TOP);
             },
           ).onError(
             (error, stackTrace) {

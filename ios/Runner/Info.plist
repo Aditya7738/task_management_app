@@ -7,6 +7,18 @@
    <string>fetch</string>
    <string>remote-notification</string>
 </array>
+ <!-- Add this array for supabase Deep Links -->
+<key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeRole</key>
+      <string>Editor</string>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>io.supabase.flutterquickstart</string>
+      </array>
+    </dict>
+  </array>
 <key>NSAppleMusicUsageDescription</key>
 <string>Explain why your app uses music</string>
 <key>UISupportsDocumentBrowser</key>

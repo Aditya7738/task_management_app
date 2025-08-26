@@ -651,7 +651,7 @@ class _CreateTaskState extends State<UpdateTask> {
                                   .split(" ")[0];
                         } else {
                           _updateTaskController.dueDateEditingController.text =
-                              "00-00-0000";
+                              "0000-00-00";
                         }
                       },
                       decoration: InputDecoration(

@@ -135,9 +135,9 @@ class _UpdateRepeatTaskFormState extends State<UpdateRepeatTaskForm>
 
     if (picked != null) {
       print(" DATE ${picked.toLocal().toString()}");
-      return "${picked.day}-${picked.month}-${picked.year}";
+      return "${picked.year}-${picked.month}-${picked.day}";
     } else {
-      return "00-00-0000";
+      return "0000-00-00";
     }
   }
 
@@ -446,45 +446,6 @@ class _UpdateRepeatTaskFormState extends State<UpdateRepeatTaskForm>
     }
     return tabs;
   }
-  //  [
-
-  //   Tab(
-  //     child: Container(
-  //       child: const Text(
-  //         'Weekly',
-  //         style: TextStyle(
-  //           //   color: Theme.of(context).primaryColor,
-  //           fontSize: 13,
-
-  //           letterSpacing: -0.28,
-  //         ),
-  //       ),
-  //     ),
-  //   ),
-  //   Tab(
-  //     child: Container(
-  //       child: const Text(
-  //         'Monthly',
-  //         style: TextStyle(
-  //           fontSize: 13,
-  //         ),
-  //       ),
-  //     ),
-  //   ),
-  //   Tab(
-  //     child: Container(
-  //       child: const Text(
-  //         'Yearly',
-  //         style: TextStyle(
-  //           //   color: Theme.of(context).primaryColor,
-  //           fontSize: 13,
-
-  //           letterSpacing: -0.28,
-  //         ),
-  //       ),
-  //     ),
-  //   ),
-  // ];
 
   Future<String> selectedTime(BuildContext context) async {
     TimeOfDay? timeOfDay = await showTimePicker(
@@ -674,74 +635,58 @@ class _UpdateRepeatTaskFormState extends State<UpdateRepeatTaskForm>
                               width: 5.0,
                             ),
                             Container(
-                                // height: 50.0,
-                                width: (Get.width - 0.5) - 116,
-                                // alignment: Alignment.centerLeft,
-                                child: TextFormField(
-                                  style: TextStyle(
-                                      fontSize:
-                                          FontSizes.textFormFieldFontSize),
-                                  validator: (value) {
-                                    if (_updateRepeatTaskController
-                                                .repeatTaskStopDate !=
-                                            null &&
-                                        _updateRepeatTaskController
-                                                .repeatTaskStopDate !=
-                                            "") {
-                                      DateTime selected = DateTime.parse(
-                                          _updateRepeatTaskController
-                                              .repeatTaskStopDate
-                                              .toString());
-                                      DateTime dueDate = DateTime.parse(
-                                          createTaskController.dueDate.value
-                                              .toString());
-                                      if (dueDate.compareTo(selected) != 1) {
-                                        return "Date to stop repeating task should be less than due date";
-                                      }
-                                    }
-                                  },
-                                  controller: controller
-                                      .repeatTaskDateEditingController.value,
-                                  keyboardType: TextInputType.datetime,
-                                  onTap: () async {
-                                    print("CALENDAR PRESSED");
+                              // height: 50.0,
+                              width: (Get.width - 0.5) - 116,
+                              // alignment: Alignment.centerLeft,
+                              child: TextFormField(
+                                style: TextStyle(
+                                    fontSize: FontSizes.textFormFieldFontSize),
+                                controller: controller
+                                    .repeatTaskDateEditingController.value,
+                                keyboardType: TextInputType.datetime,
+                                validator: ValidationHelper.nullOrEmptyString,
+                                onTap: () async {
+                                  print("CALENDAR PRESSED");
 
-                                    // print(
-                                    //     "controller.selectedOption.contains(On) == false ${controller.selectedOption.contains("On") == false}");
-                                    // if (controller.selectedOption
-                                    //     .contains("On")) {
-                                    //   Get.snackbar(
-                                    //       "Please select radio button first",
-                                    //       "",
-                                    //       backgroundColor: Colors.red,
-                                    //       colorText: Colors.white,
-                                    //       duration: Duration(seconds: 5),
-                                    //       borderRadius: 20.0,
-                                    //       snackPosition: SnackPosition.TOP);
-                                    // } else {
-                                    controller
-                                        .repeatTaskDateEditingController
-                                        .value
-                                        .text = await _selectedDate(context);
-                                    // }
-                                  },
-                                  decoration: InputDecoration(
-                                    errorMaxLines: 2,
-                                    errorStyle: TextStyle(
-                                        fontSize: 15, color: Colors.red),
-                                    suffixIcon: const Icon(
-                                      Icons.calendar_month_outlined,
-                                      size: 20.0,
-                                    ),
-                                    border: const OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: Colors.blue,
-                                        ),
-                                        borderRadius: BorderRadius.all(
-                                            Radius.circular(10.0))),
+                                  DateTime? picked = await showDatePicker(
+                                      context: context,
+                                      initialDate: DateTime.now(),
+                                      firstDate: DateTime(2025),
+                                      lastDate: DateTime(2026));
+
+                                  if (picked != null) {
+                                    print(
+                                        " DATE ${picked.toLocal().toString()}");
+                                    // return "${ picked.day}-${ picked.month}-${ picked.year}";
+                                    controller.repeatTaskDateEditingController
+                                            .value.text =
+                                        picked
+                                            .toLocal()
+                                            .toString()
+                                            .split(" ")[0];
+                                  } else {
+                                    controller.repeatTaskDateEditingController
+                                        .value.text = "0000-00-00";
+                                  }
+                                },
+                                decoration: InputDecoration(
+                                  errorMaxLines: 2,
+                                  errorStyle: TextStyle(
+                                      fontSize: 15, color: Colors.red),
+                                  suffixIcon: const Icon(
+                                    Icons.calendar_month_outlined,
+                                    size: 20.0,
                                   ),
-                                  maxLines: 1,
-                                )),
+                                  border: const OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        color: Colors.blue,
+                                      ),
+                                      borderRadius: BorderRadius.all(
+                                          Radius.circular(10.0))),
+                                ),
+                                maxLines: 1,
+                              ),
+                            ),
                           ],
                         ),
                       ),

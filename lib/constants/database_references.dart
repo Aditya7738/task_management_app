@@ -25,10 +25,10 @@ class DatabaseReferences {
   static String MANAGERS_HOLD_TASKS_COLLECTION_REFERENCE = "onHold_by_me";
 
   static String SUPABASE_PROJECT_URL =
-      "https://pmxmrwhpflssonemwxau.supabase.co";
+      "https://jokyhvtoddjyhsgzqdwp.supabase.co";
 
   static String SUPABASE_API_KEY =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBteG1yd2hwZmxzc29uZW13eGF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzQ3OTYxOTUsImV4cCI6MjA1MDM3MjE5NX0.U_Sigj5-OdnMzGqNIO0Yp7Dt9tz1iE3qRf_vM3Otr9g";
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impva3lodnRvZGRqeWhzZ3pxZHdwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDc2NTIwMjAsImV4cCI6MjA2MzIyODAyMH0.yoJs30LzWMJcUcZ8JEadLmkC-_oeEE-cHU9tOX1v5Dw";
 
   static String bucketId = "documents";
 }

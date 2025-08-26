@@ -113,7 +113,7 @@ class _CreateTaskState extends State<CreateTask> {
 
         print("onWillPop CALLED");
 
-        clearForm();
+        createTaskController.clearForm();
 
         return true;
       },
@@ -121,7 +121,7 @@ class _CreateTaskState extends State<CreateTask> {
         appBar: AppBar(
           leading: GestureDetector(
               onTap: () {
-                clearForm();
+                createTaskController.clearForm();
                 //Get.back();
               },
               child: LeadingBackArrow()),
@@ -1057,6 +1057,7 @@ class _CreateTaskState extends State<CreateTask> {
                           children: [
                             GestureDetector(
                                 onTap: () {
+                                  createTaskController.clearForm();
                                   Get.back();
                                 },
                                 child: ButtonWidget(
@@ -1085,148 +1086,40 @@ class _CreateTaskState extends State<CreateTask> {
                             SizedBox(
                               width: 10.0,
                             ),
-                            // Obx(
-                            //   () =>
                             GestureDetector(
-                                onTap: () async {
-                                  print(
-                                      "createTaskController.isPioritySelected.value == false ${createTaskController.isPioritySelected.value == false}");
+                              onTap: () async {
+                                print(
+                                    "createTaskController.isPioritySelected.value == false ${createTaskController.isPioritySelected.value == false}");
+                                if (createTaskController
+                                        .isPioritySelected.value ==
+                                    false) {
+                                  createTaskController.showPriorityError.value =
+                                      true;
+                                }
+
+                                if (widget.forAdmin) {
                                   if (createTaskController
-                                          .isPioritySelected.value ==
+                                          .statusUpdated.value ==
                                       false) {
-                                    createTaskController
-                                        .showPriorityError.value = true;
+                                    createTaskController.showStatusError.value =
+                                        true;
                                   }
+                                }
 
-                                  if (widget.forAdmin) {
-                                    if (createTaskController
-                                            .statusUpdated.value ==
-                                        false) {
-                                      createTaskController
-                                          .showStatusError.value = true;
-                                    }
-                                  }
-
-                                  // if (widget.forAdmin == false) {
-                                  //   if (createTaskController
-                                  //           .isEmployeeAssigned.value ==
-                                  //       false) {
-                                  //     createTaskController
-                                  //         .showSelectedEmpError.value = true;
-                                  //   }
-                                  // }
-
-                                  if (_formKey.currentState!.validate()) {
-                                    // createTaskController.appointments.add(
-                                    //     Appointment(
-                                    //         isAllDay: false,
-                                    //         startTime: DateTime.parse(
-                                    //             createTaskController
-                                    //                 .startDateEditingController
-                                    //                 .text),
-                                    //         endTime: DateTime.parse(
-                                    //             createTaskController
-                                    //                 .dueDateEditingController
-                                    //                 .text),
-                                    //         color: getColor(),
-                                    //         subject: createTaskController
-                                    //             .taskNameController.text));
-
-                                    //  Get.back();
-
-                                    /////////////////////////////////////
-
-                                    // if (forAdmin) {
-                                    //   switch (createTaskController
-                                    //       .selectedStatus.value) {
-                                    //     case "Assigned":
-                                    //       createTaskController.taskLabel.value =
-                                    //           "Assigned to";
-                                    //       break;
-                                    //     case "In progress":
-                                    //       createTaskController.taskLabel.value =
-                                    //           "In progress by";
-                                    //       break;
-                                    //     case "Completed":
-                                    //       createTaskController.taskLabel.value =
-                                    //           "Completed by";
-                                    //       break;
-                                    //     case "Hold":
-                                    //       createTaskController.taskLabel.value =
-                                    //           "Hold by";
-                                    //       break;
-                                    //     default:
-                                    //       createTaskController.taskLabel.value =
-                                    //           "Assigned to";
-                                    //   }
-                                    // }
-
-                                    ////////////////////////////////////////////////
-
-                                    // if (createTaskController
-                                    //         .isPioritySelected.value &&
-                                    //     createTaskController
-                                    //         .statusUpdated.value &&
-                                    //     createTaskController
-                                    //         .isEmployeeAssigned.value) {
-
-                                    await createTaskController.createTask(
-                                        widget.forManager,
-                                        widget.forUsersProfile);
-
-                                    // if (widget.forAdmin == false) {
-                                    //   createTaskController.employeesToAssign.value
-                                    //       .clear();
-                                    //   createTaskController
-                                    //       .assignedTo.value = createTaskController
-                                    //           .employeesToAssign.isNotEmpty
-                                    //       ? createTaskController.employeesToAssign[0]
-                                    //       : "Choose employee";
-                                    // }
-
-                                    // createTaskController
-                                    //     .setAssignedTo("Choose employee");
-
-                                    // createTaskController.taskNameController.clear();
-
-                                    // createTaskController.descriptionController
-                                    //     .clear();
-
-                                    // createTaskController.startDateEditingController
-                                    //     .clear();
-
-                                    // createTaskController.dueDateEditingController
-                                    //     .clear();
-
-                                    // createTaskController.remainderTimeController
-                                    //     .clear();
-
-                                    // createTaskController
-                                    //     .setRemainderOptionController
-                                    //     .clear();
-
-                                    // createTaskController.selectedStatus.value =
-                                    //     "Assigned";
-
-                                    // createTaskController.selectedPriority.value =
-                                    //     "High";
-                                    // createTaskController.selectedTag.value =
-                                    //     "No tags added";
-
-                                    // createTaskController.remarkController.clear();
-                                    clearForm();
-
-                                    //  Get.back();
-                                  }
-                                },
-                                child: ButtonWidget(
-                                    isLoading:
-                                        createTaskController.creatingTask.value,
-                                    width: 77.0,
-                                    text: "Create",
-                                    textColor: Colors.white,
-                                    color: Get.theme.primaryColor)),
-                            //)
+                                if (_formKey.currentState!.validate()) {
+                                  await createTaskController.createTask(
+                                      widget.forManager,
+                                      widget.forUsersProfile);
+                                }
+                              },
+                              child: Obx(() => ButtonWidget(
+                                  isLoading:
+                                      createTaskController.creatingTask.value,
+                                  width: 77.0,
+                                  text: "Create",
+                                  textColor: Colors.white,
+                                  color: Get.theme.primaryColor)),
+                            )
                           ],
                         ),
                       ],
@@ -1242,65 +1135,65 @@ class _CreateTaskState extends State<CreateTask> {
     );
   }
 
-  clearForm() {
-    createTaskController.employeesToAssign.value.clear();
+  // clearForm() {
+  //   createTaskController.employeesToAssign.value.clear();
 
-    // // createTaskController
-    // //     .setAssignedTo("Choose employee");
-    // createTaskController.assignedTo.value =
-    //     createTaskController.employeesToAssign.isNotEmpty
-    //         ? createTaskController.employeesToAssign[0]
-    //         : "Choose employee";
+  //   // // createTaskController
+  //   // //     .setAssignedTo("Choose employee");
+  //   // createTaskController.assignedTo.value =
+  //   //     createTaskController.employeesToAssign.isNotEmpty
+  //   //         ? createTaskController.employeesToAssign[0]
+  //   //         : "Choose employee";
 
-    // print(
-    //     "createTaskController.eassignedTo.value ${createTaskController.assignedTo.value}");
+  //   // print(
+  //   //     "createTaskController.eassignedTo.value ${createTaskController.assignedTo.value}");
 
-    createTaskController.descriptionController.clear();
+  //   createTaskController.descriptionController.clear();
 
-    createTaskController.taskNameController.clear();
+  //   createTaskController.taskNameController.clear();
 
-    createTaskController.startDateEditingController.clear();
+  //   createTaskController.startDateEditingController.clear();
 
-    createTaskController.dueDateEditingController.clear();
+  //   createTaskController.dueDateEditingController.clear();
 
-    createTaskController.remainderTimeController.clear();
+  //   createTaskController.remainderTimeController.clear();
 
-    createTaskController.setRemainderOptionController.clear();
+  //   createTaskController.setRemainderOptionController.clear();
 
-    createTaskController.selectedStatus.value = "Assigned";
+  //   createTaskController.selectedStatus.value = "Assigned";
 
-    createTaskController.selectedPriority.value = "High";
-    createTaskController.selectedTag.value = "No tags added";
+  //   createTaskController.selectedPriority.value = "High";
+  //   createTaskController.selectedTag.value = "No tags added";
 
-    createTaskController.remarkController.clear();
+  //   createTaskController.remarkController.clear();
 
-    repeatTaskController.dataSetForRepeatTask.value = false;
-    // repeatTaskController.selectedDays.clear();
-    // repeatTaskController.selectedMonths.clear();
-    // repeatTaskController.selectedWeekDays.clear();
-    // repeatTaskController.selectedYears.clear();
+  //   repeatTaskController.dataSetForRepeatTask.value = false;
+  //   // repeatTaskController.selectedDays.clear();
+  //   // repeatTaskController.selectedMonths.clear();
+  //   // repeatTaskController.selectedWeekDays.clear();
+  //   // repeatTaskController.selectedYears.clear();
 
-    repeatTaskController.daysMap.forEach((key, value) {
-      repeatTaskController.daysMap[key] = false;
-    });
+  //   repeatTaskController.daysMap.forEach((key, value) {
+  //     repeatTaskController.daysMap[key] = false;
+  //   });
 
-    repeatTaskController.monthsMap.forEach((key, value) {
-      repeatTaskController.monthsMap[key] = false;
-    });
+  //   repeatTaskController.monthsMap.forEach((key, value) {
+  //     repeatTaskController.monthsMap[key] = false;
+  //   });
 
-    repeatTaskController.daysOfWeekMap.forEach((key, value) {
-      repeatTaskController.daysOfWeekMap[key] = false;
-    });
+  //   repeatTaskController.daysOfWeekMap.forEach((key, value) {
+  //     repeatTaskController.daysOfWeekMap[key] = false;
+  //   });
 
-    repeatTaskController.yearsMap.forEach((key, value) {
-      repeatTaskController.yearsMap[key] = false;
-    });
+  //   repeatTaskController.yearsMap.forEach((key, value) {
+  //     repeatTaskController.yearsMap[key] = false;
+  //   });
 
-    repeatTaskController.updateSelectedOption(CommonStrings.selectedOption);
+  //   repeatTaskController.updateSelectedOption(CommonStrings.selectedOption);
 
-    repeatTaskController.remainderTimeController.clear();
-    repeatTaskController.selectNoOfWeek.value = "1";
-  }
+  //   repeatTaskController.remainderTimeController.clear();
+  //   repeatTaskController.selectNoOfWeek.value = "1";
+  // }
 
   Color getColor() {
     switch (createTaskController.selectedPriority.value) {
