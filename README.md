@@ -45,8 +45,6 @@ A Flutter-based Task Management Application designed to streamline team collabor
 | Firebase Storage | File and document storage |
 | Git & GitHub | Version control |
 
-*Note: Firebase Storage is listed based on the document upload functionality; verify the actual implementation before publishing.*
-
 ## Application Workflow
 
 1. Users authenticate through the login system.
